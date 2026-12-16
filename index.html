@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKILL VISUALS — Клиент для Minecraft 1.21.11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            bg: '#090A10',
+            accent: '#8B5CF6',
+            accentDark: '#6D28D9',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-[#090A10] text-slate-100 font-sans antialiased selection:bg-[#8B5CF6]/30 selection:text-white overflow-x-hidden relative">
+
+  <!-- Фоновое свечение (Ambient Glows) -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[46rem] h-[28rem] rounded-full bg-[#8B5CF6]/20 blur-[130px]"></div>
+    <div class="absolute top-1/3 -left-32 w-[28rem] h-[28rem] rounded-full bg-[#6D28D9]/15 blur-[130px]"></div>
+    <div class="absolute bottom-0 -right-32 w-[30rem] h-[30rem] rounded-full bg-[#8B5CF6]/15 blur-[140px]"></div>
+  </div>
+
+  <!-- 1. Sticky Glass Header -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#090A10]/75 border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Логотип -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] flex items-center justify-center shadow-lg shadow-[#8B5CF6]/25">
+          <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <span class="font-extrabold tracking-tight text-white text-base sm:text-lg">SKILL VISUALS</span>
+        <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-[#8B5CF6]/20 text-[#C4B5FD] border border-[#8B5CF6]/30">1.21.11</span>
+      </a>
+
+      <!-- Навигация (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#features" class="hover:text-white transition-colors">Функции</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Тарифы</a>
+        <a href="#checker" class="hover:text-white transition-colors">Проверка ключа</a>
+      </nav>
+
+      <!-- CTA Кнопка -->
+      <a
+        href="https://t.me/shluzow"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] hover:from-[#9F7AEA] hover:to-[#7C3AED] shadow-lg shadow-[#8B5CF6]/25 transition-all duration-200 hover:-translate-y-0.5"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>Купить (@shluzow)</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs sm:text-sm font-medium text-[#C4B5FD] mb-6 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-[#8B5CF6] animate-pulse"></span>
+          Fabric 1.21.11 · Собственный лаунчер
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.08]">
+          <span class="bg-gradient-to-r from-white via-[#DDD6FE] to-[#8B5CF6] bg-clip-text text-transparent">
+            SKILL VISUALS
+          </span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-400 leading-relaxed mb-10">
+          Современный визуальный и боевой клиент для Minecraft 1.21.11 с тёмным ClickGUI, настраиваемым HUD и защищённым лаунчером.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14">
+          <a
+            href="#pricing"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] hover:from-[#9F7AEA] hover:to-[#7C3AED] shadow-xl shadow-[#8B5CF6]/25 transition-all duration-200 hover:-translate-y-0.5"
+          >
+            Выбрать тариф
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a
+            href="#checker"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5"
+          >
+            Проверить ключ
+          </a>
+        </div>
+
+        <!-- Строка характеристик -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 max-w-3xl mx-auto">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5 backdrop-blur-md">
+            <div class="text-xs text-slate-400 mb-0.5">Платформа</div>
+            <div class="text-sm font-semibold text-white">Fabric 1.21.11</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5 backdrop-blur-md">
+            <div class="text-xs text-slate-400 mb-0.5">Производительность</div>
+            <div class="text-sm font-semibold text-white">Выбор ОЗУ в лаунчере</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5 backdrop-blur-md">
+            <div class="text-xs text-slate-400 mb-0.5">Безопасность</div>
+            <div class="text-sm font-semibold text-white">Привязка по HWID</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5 backdrop-blur-md">
+            <div class="text-xs text-slate-400 mb-0.5">Покупка</div>
+            <div class="text-sm font-semibold text-white">Мгновенная выдача</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Features Section -->
+    <section id="features" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">Возможности клиента</h2>
+          <p class="text-sm sm:text-base text-slate-400">Всё необходимое для комфортной игры и точной настройки интерфейса в одном клиенте.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Card 1 -->
+          <div class="group rounded-2xl p-6 bg-white/[0.03] border border-white/[0.08] hover:border-[#8B5CF6]/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.05]">
+            <div class="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/25 flex items-center justify-center text-[#A78BFA] mb-4 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Тёмный ClickGUI и HUD</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Настраиваемый масштаб, перетаскивание модулей, акцентные цвета и плавное размытие фона.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group rounded-2xl p-6 bg-white/[0.03] border border-white/[0.08] hover:border-[#8B5CF6]/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.05]">
+            <div class="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/25 flex items-center justify-center text-[#A78BFA] mb-4 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Боевые модули</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Aura, TriggerBot, AutoTotem и CustomHitbox с гибкой настройкой параметров и удобными биндами.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="group rounded-2xl p-6 bg-white/[0.03] border border-white/[0.08] hover:border-[#8B5CF6]/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.05]">
+            <div class="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/25 flex items-center justify-center text-[#A78BFA] mb-4 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Визуалы и оптимизация</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">JumpCircles, Particles, SoulWrap, HandScale, NoFire, Fullbright и кастомный экран загрузки.</p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="group rounded-2xl p-6 bg-white/[0.03] border border-white/[0.08] hover:border-[#8B5CF6]/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.05]">
+            <div class="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/25 flex items-center justify-center text-[#A78BFA] mb-4 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Собственный лаунчер</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Автоустановка Fabric 1.21.11, ползунок выделения ОЗУ от 2 до 16 ГБ и шифрование ядра клиента.</p>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="group rounded-2xl p-6 bg-white/[0.03] border border-white/[0.08] hover:border-[#8B5CF6]/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.05]">
+            <div class="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/25 flex items-center justify-center text-[#A78BFA] mb-4 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Лицензия по HWID</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Удобная активация ключа прямо в лаунчере с привязкой к ПК и отображением оставшихся дней.</p>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="group rounded-2xl p-6 bg-white/[0.03] border border-white/[0.08] hover:border-[#8B5CF6]/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.05]">
+            <div class="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/25 flex items-center justify-center text-[#A78BFA] mb-4 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Поддержка в Telegram</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Быстрая покупка, выдача лицензионного ключа и помощь по любым вопросам напрямую через @shluzow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Pricing Section -->
+    <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">Тарифы SKILL VISUALS</h2>
+          <p class="text-sm sm:text-base text-slate-400">
+            Покупка и выдача ключа происходят в Telegram:
+            <a href="https://t.me/shluzow" target="_blank" rel="noopener noreferrer" class="text-[#A78BFA] hover:text-[#C4B5FD] font-semibold transition-colors">@shluzow</a>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Тариф 30 дней -->
+          <div class="rounded-2xl p-7 bg-white/[0.03] border border-white/[0.08] backdrop-blur-md flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.16]">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-white">30 дней</h3>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white/[0.06] text-slate-300 border border-white/[0.08]">Старт</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 mb-6">
+                <span class="text-4xl font-extrabold text-white">49 ₽</span>
+                <span class="text-sm text-slate-400">/ 30 дней</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#8B5CF6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Полный доступ к клиенту
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#8B5CF6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Все модули и обновления
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#8B5CF6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Доступ к лаунчеру
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#8B5CF6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Привязка к 1 ПК (HWID)
+                </li>
+              </ul>
+            </div>
+            <a
+              href="https://t.me/shluzow"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center py-3 px-4 rounded-xl text-sm font-semibold text-white bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.1] transition-all"
+            >
+              Купить за 49 ₽
+            </a>
+          </div>
+
+          <!-- Тариф 90 дней (Популярный) -->
+          <div class="relative rounded-2xl p-7 bg-gradient-to-b from-[#8B5CF6]/15 to-white/[0.03] border border-[#8B5CF6]/60 shadow-2xl shadow-[#8B5CF6]/15 backdrop-blur-md flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-white">90 дней</h3>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/30">Популярный</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 mb-6">
+                <span class="text-4xl font-extrabold text-white">99 ₽</span>
+                <span class="text-sm text-slate-300">/ 90 дней</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#A78BFA] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Полный доступ к клиенту
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#A78BFA] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Все модули и обновления
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#A78BFA] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Доступ к лаунчеру
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#A78BFA] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Привязка к 1 ПК (HWID)
+                </li>
+                <li class="flex items-center gap-2.5 font-medium text-[#C4B5FD]">
+                  <svg class="w-4 h-4 text-[#A78BFA] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Выгода 33%
+                </li>
+              </ul>
+            </div>
+            <a
+              href="https://t.me/shluzow"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center py-3 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] hover:from-[#9F7AEA] hover:to-[#7C3AED] shadow-lg shadow-[#8B5CF6]/30 transition-all"
+            >
+              Купить за 99 ₽
+            </a>
+          </div>
+
+          <!-- Тариф 365 дней -->
+          <div class="rounded-2xl p-7 bg-white/[0.03] border border-white/[0.08] backdrop-blur-md flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#8B5CF6]/40">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-white">365 дней</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Максимум выгоды</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 mb-6">
+                <span class="text-4xl font-extrabold text-white">299 ₽</span>
+                <span class="text-sm text-slate-400">/ 365 дней</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#8B5CF6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Полный доступ на год
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#8B5CF6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Все будущие обновления
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#8B5CF6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Доступ к лаунчеру
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#8B5CF6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Привязка к 1 ПК (HWID)
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#8B5CF6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Приоритетная поддержка
+                </li>
+              </ul>
+            </div>
+            <a
+              href="https://t.me/shluzow"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center py-3 px-4 rounded-xl text-sm font-semibold text-white bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.1] transition-all"
+            >
+              Купить за 299 ₽
+            </a>
+          </div>
+        </div>
+
+        <!-- Кликабельный Telegram-баннер -->
+        <a
+          href="https://t.me/shluzow"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl p-5 sm:px-7 bg-white/[0.03] hover:bg-white/[0.05] border border-white/[0.08] hover:border-[#8B5CF6]/40 backdrop-blur-md transition-all"
+        >
+          <div class="flex items-center gap-3.5 text-center sm:text-left">
+            <div class="w-10 h-10 rounded-xl bg-[#8B5CF6]/20 border border-[#8B5CF6]/30 flex items-center justify-center text-[#A78BFA] shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-semibold text-white">Оплата и выдача ключей — @shluzow</div>
+              <div class="text-xs sm:text-sm text-slate-400">https://t.me/shluzow</div>
+            </div>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold text-[#C4B5FD] inline-flex items-center gap-1.5">
+            Перейти в Telegram
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. Key Checker Section -->
+    <section id="checker" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">Проверка лицензионного ключа</h2>
+          <p class="text-sm sm:text-base text-slate-400">Узнайте, существует ли ключ, активирован ли он и сколько дней осталось.</p>
+        </div>
+
+        <div class="rounded-2xl p-6 sm:p-8 bg-white/[0.03] border border-white/[0.08] backdrop-blur-xl shadow-2xl">
+          <form id="keyCheckForm" class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="keyInput"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="SV30-XXXX-XXXX-XXXX"
+              class="flex-1 rounded-xl px-4 py-3.5 bg-[#090A10]/80 border border-white/[0.12] focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/25 outline-none text-white placeholder-slate-500 font-mono text-sm sm:text-base transition-all"
+            />
+            <button
+              id="checkBtn"
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] hover:from-[#9F7AEA] hover:to-[#7C3AED] shadow-lg shadow-[#8B5CF6]/25 transition-all disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
+            >
+              <svg id="checkSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+              <span id="checkBtnText">Проверить ключ</span>
+            </button>
+          </form>
+
+          <!-- Контейнер результатов проверки -->
+          <div id="resultBox" class="hidden mt-6"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="border-t border-white/[0.08] py-8 px-4 sm:px-6 mt-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div>SKILL VISUALS © 2026 · Fabric 1.21.11</div>
+      <a
+        href="https://t.me/shluzow"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-slate-300 hover:text-[#A78BFA] transition-colors"
+      >
+        <span>Telegram: @shluzow</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Конфигурация Supabase RPC для проверки статуса ключа
+    const SUPABASE_RPC_URL = "https://ogelkmzeywansatabbun.supabase.co/rest/v1/rpc/check_key_status";
+    const SUPABASE_KEY = "sb_publishable_MfqR2f6gjvCciGM6PxgDDg_TAxxBbIc";
+
+    const form = document.getElementById("keyCheckForm");
+    const keyInput = document.getElementById("keyInput");
+    const checkBtn = document.getElementById("checkBtn");
+    const checkSpinner = document.getElementById("checkSpinner");
+    const checkBtnText = document.getElementById("checkBtnText");
+    const resultBox = document.getElementById("resultBox");
+
+    /**
+     * Склонение слова "день" в русском языке (1 день, 2 дня, 5 дней)
+     */
+    function formatDays(n) {
+      const num = Math.max(0, Math.floor(Number(n)));
+      const mod10 = num % 10;
+      const mod100 = num % 100;
+      if (mod10 === 1 && mod100 !== 11) return `${num} день`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${num} дня`;
+      return `${num} дней`;
+    }
+
+    /**
+     * Экранирование HTML для безопасного вывода
+     */
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setLoading(isLoading) {
+      checkBtn.disabled = isLoading;
+      checkSpinner.classList.toggle("hidden", !isLoading);
+      checkBtnText.textContent = isLoading ? "Проверка..." : "Проверить ключ";
+    }
+
+    function showError(message) {
+      resultBox.classList.remove("hidden");
+      resultBox.innerHTML = `
+        <div class="rounded-xl p-4 bg-red-500/10 border border-red-500/30 text-red-200 text-sm flex items-start gap-3">
+          <svg class="w-5 h-5 text-red-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>
+            <div class="font-semibold text-red-300 mb-0.5">Ошибка проверки</div>
+            <div class="text-red-200/90">${escapeHtml(message)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResult(data) {
+      resultBox.classList.remove("hidden");
+
+      if (!data || data.exists === false) {
+        const msg = data && data.msg ? data.msg : "Проверьте правильность ввода ключа и попробуйте снова.";
+        resultBox.innerHTML = `
+          <div class="rounded-xl p-5 bg-red-500/10 border border-red-500/30">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 text-red-300 text-xs font-semibold mb-2">
+              <span class="w-2 h-2 rounded-full bg-red-400"></span>
+              Ключ не найден
+            </div>
+            <p class="text-sm text-slate-300">${escapeHtml(msg)}</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Определение бейджа статуса
+      const statusMap = {
+        activated: {
+          label: "Активирован",
+          cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+          dot: "bg-emerald-400",
+        },
+        not_activated: {
+          label: "Не активирован (готов к использованию)",
+          cls: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+          dot: "bg-sky-400",
+        },
+        expired: {
+          label: "Срок действия истёк",
+          cls: "bg-orange-500/15 text-orange-300 border-orange-500/30",
+          dot: "bg-orange-400",
+        },
+        blocked: {
+          label: "Заблокирован",
+          cls: "bg-red-500/15 text-red-300 border-red-500/30",
+          dot: "bg-red-400",
+        },
+      };
+
+      const st = statusMap[data.status] || {
+        label: data.status || "Действителен",
+        cls: "bg-[#8B5CF6]/20 text-[#C4B5FD] border-[#8B5CF6]/30",
+        dot: "bg-[#8B5CF6]",
+      };
+
+      const isActivated = data.activated === true || data.status === "activated" || data.status === "expired";
+      const activationText = isActivated ? "Да (привязан к ПК)" : "Нет (таймер ещё не запущен)";
+
+      let tariffText = "Навсегда";
+      if (data.duration_days !== null && data.duration_days !== undefined) {
+        tariffText = formatDays(data.duration_days);
+      }
+
+      let remainingText = "Навсегда";
+      if (data.status === "expired") {
+        remainingText = "0 дней";
+      } else if (data.days_left !== null && data.days_left !== undefined) {
+        remainingText = formatDays(data.days_left);
+      } else if (data.status === "not_activated" && data.duration_days !== null && data.duration_days !== undefined) {
+        remainingText = formatDays(data.duration_days);
+      }
+
+      resultBox.innerHTML = `
+        <div class="rounded-xl p-5 bg-[#090A10]/70 border border-white/[0.08]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-white/[0.08]">
+            <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Статус лицензии</span>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold border ${st.cls}">
+              <span class="w-2 h-2 rounded-full ${st.dot}"></span>
+              ${escapeHtml(st.label)}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+            <div class="rounded-lg p-3 bg-white/[0.03] border border-white/[0.06]">
+              <div class="text-xs text-slate-400 mb-1">Существование</div>
+              <div class="font-semibold text-white">Ключ действителен</div>
+            </div>
+            <div class="rounded-lg p-3 bg-white/[0.03] border border-white/[0.06]">
+              <div class="text-xs text-slate-400 mb-1">Активация</div>
+              <div class="font-semibold text-white">${escapeHtml(activationText)}</div>
+            </div>
+            <div class="rounded-lg p-3 bg-white/[0.03] border border-white/[0.06]">
+              <div class="text-xs text-slate-400 mb-1">Тариф</div>
+              <div class="font-semibold text-white">${escapeHtml(tariffText)}</div>
+            </div>
+            <div class="rounded-lg p-3 bg-white/[0.03] border border-white/[0.06]">
+              <div class="text-xs text-slate-400 mb-1">Осталось дней</div>
+              <div class="font-semibold text-[#C4B5FD]">${escapeHtml(remainingText)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const key = keyInput.value.trim();
+      if (!key) {
+        showError("Введите лицензионный ключ для проверки.");
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const response = await fetch(SUPABASE_RPC_URL, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ p_key: key }),
+        });
+
+        if (!response.ok) {
+          throw new Error(`Сервер вернул код ${response.status}`);
+        }
+
+        const data = await response.json();
+        renderResult(data);
+      } catch (err) {
+        showError(`Не удалось выполнить запрос: ${err.message}`);
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>
